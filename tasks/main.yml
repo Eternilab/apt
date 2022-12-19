@@ -1,0 +1,4 @@
+---
+- include: apt.yml
+  tags:
+    - apt

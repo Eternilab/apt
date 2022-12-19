@@ -1,0 +1,35 @@
+---
+- name: be sure apt is at its latest version (APT based)
+  apt:
+    pkg: "apt"
+    state: latest
+  become: yes
+  when: ansible_pkg_mgr == 'apt'
+  tags:
+    - install
+
+- name: Copy proxy configuration to APT (if needed)
+  template:
+    src: apt.conf.d/90proxy.j2
+    dest: /etc/apt/apt.conf.d/90proxy
+  when: ansible_pkg_mgr == 'apt'
+  become: yes
+  tags:
+    - conf
+
+- name: Copy base repositories to APT (if needed)
+  template:
+    src: sources.list.j2
+    dest: /etc/apt/sources.list
+  when: ansible_pkg_mgr == 'apt'
+  become: yes
+  tags:
+    - apt
+
+- name: Force update
+  apt:
+    update_cache: yes
+  when: ansible_pkg_mgr == 'apt'
+  become: yes
+  tags:
+    - apt
