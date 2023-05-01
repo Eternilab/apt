@@ -1,0 +1,16 @@
+---
+dependencies: []
+
+galaxy_info:
+  authors:
+    - "Sylvain Leroy <sylvain.leroy@eternilab.com>"
+  description: Configuration du gestionnaire de paquet sous Debian
+  company: "Eternilab"
+  license:
+    - "MIT"
+  platforms:
+    - name: Debian
+      versions:
+      - all
+  galaxy_tags:
+    - package
