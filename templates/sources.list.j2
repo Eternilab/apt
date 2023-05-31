@@ -4,22 +4,9 @@
 {% if groups['raspberry_pi_os'] is defined and ansible_fqdn in groups['raspberry_pi_os'] %}
 deb {{ apt_http_proto }}://raspbian.raspberrypi.org/raspbian/ buster main contrib non-free rpi
 {% else %}
+{% for apt_repo in apt_url_repositories[ansible_lsb.codename] %}
+# {{ apt_repo.comment }}
+deb {{ apt_http_proto }}://{{ apt_url_prefix }}{{ apt_repo.url }} {{ apt_repo.dir }} {{ apt_repo.set }}
 
-deb {{ apt_http_proto }}://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }} main contrib non-free
-
-# stable-updates, previously known as 'volatile'
-# only available for stable
-deb {{ apt_http_proto }}://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }}-updates main contrib non-free
-
-{% if ansible_lsb.codename == 'bullseye' %}
-deb {{ apt_http_proto }}://{{ apt_url_prefix }}security.debian.org/debian-security {{ ansible_lsb.codename }}-security main contrib non-free
-{% else %}
-deb {{ apt_http_proto }}://{{ apt_url_prefix }}security.debian.org/debian-security {{ ansible_lsb.codename }}/updates main contrib non-free
-{% endif %}
-
-{% if ansible_lsb.codename == 'bullseye' %}
-# Backports for stable only
-deb {{ apt_http_proto }}://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }}-backports main contrib non-free
-{% endif %}
-
+{% endfor %}
 {% endif %}
