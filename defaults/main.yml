@@ -1,3 +1,4 @@
 ---
+apt_http_proto: "https"
 apt_proxy_server: ""
 apt_url_prefix: ""
