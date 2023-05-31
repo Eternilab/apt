@@ -1,28 +1,25 @@
 #
 # {{ ansible_managed }}
 
-{% if ansible_fqdn in groups['raspberry_pi_os'] %}
+{% if groups['raspberry_pi_os'] is defined and ansible_fqdn in groups['raspberry_pi_os'] %}
 deb http://raspbian.raspberrypi.org/raspbian/ buster main contrib non-free rpi
 {% else %}
 
-deb https://pub.eternilab.com/mirror/ftp.fr.debian.org/debian/ {{ ansible_lsb.codename }} main contrib non-free
-#deb-src http://deb.debian.org/debian/ {{ ansible_lsb.codename }} main contrib non-free
+deb https://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }} main contrib non-free
 
 # stable-updates, previously known as 'volatile'
 # only available for stable
-deb https://pub.eternilab.com/mirror/ftp.fr.debian.org/debian/ {{ ansible_lsb.codename }}-updates main contrib non-free
-#deb-src http://deb.debian.org/debian/ {{ ansible_lsb.codename }}-updates main contrib non-free
+deb https://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }}-updates main contrib non-free
 
 {% if ansible_lsb.codename == 'bullseye' %}
-deb https://pub.eternilab.com/mirror/security.debian.org/debian-security {{ ansible_lsb.codename }}-security main contrib non-free
+deb https://{{ apt_url_prefix }}security.debian.org/debian-security {{ ansible_lsb.codename }}-security main contrib non-free
 {% else %}
-deb http://security.debian.org/debian-security {{ ansible_lsb.codename }}/updates main contrib non-free
-#deb-src http://security.debian.org/debian-security {{ ansible_lsb.codename }}/updates main contrib non-free
+deb http://{{ apt_url_prefix }}security.debian.org/debian-security {{ ansible_lsb.codename }}/updates main contrib non-free
 {% endif %}
 
 {% if ansible_lsb.codename == 'bullseye' %}
 # Backports for stable only
-deb https://pub.eternilab.com/mirror/ftp.fr.debian.org/debian/ {{ ansible_lsb.codename }}-backports main contrib non-free
+deb https://{{ apt_url_prefix }}deb.debian.org/debian/ {{ ansible_lsb.codename }}-backports main contrib non-free
 {% endif %}
 
 {% endif %}
