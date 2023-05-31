@@ -1,6 +1,6 @@
 // {{ ansible_managed }}
 // proxy configuration
-{%- if apt_proxy_server is defined and apt_proxy_server != "" %}
+{% if apt_proxy_server is defined and apt_proxy_server != "" %}
 Acquire::http::Proxy "{{ apt_proxy_server }}";
 {% else %}
 // No proxy
