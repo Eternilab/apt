@@ -1,12 +1,8 @@
 #
 # {{ ansible_managed }}
 
-{% if groups['raspberry_pi_os'] is defined and ansible_fqdn in groups['raspberry_pi_os'] %}
-deb {{ apt_http_proto }}://raspbian.raspberrypi.org/raspbian/ buster main contrib non-free rpi
-{% else %}
 {% for apt_repo in apt_url_repositories[ansible_lsb.codename] %}
 # {{ apt_repo.comment }}
 deb {{ apt_http_proto }}://{{ apt_url_prefix }}{{ apt_repo.url }} {{ apt_repo.dir }} {{ apt_repo.set }}
 
 {% endfor %}
-{% endif %}
