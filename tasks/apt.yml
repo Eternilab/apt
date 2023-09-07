@@ -24,7 +24,7 @@
   when: ansible_pkg_mgr == 'apt'
   become: yes
   tags:
-    - apt
+    - conf
 
 - name: Force update
   apt:
@@ -32,4 +32,4 @@
   when: ansible_pkg_mgr == 'apt'
   become: yes
   tags:
-    - apt
+    - conf

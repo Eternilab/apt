@@ -3,6 +3,11 @@ apt_http_proto: "https"
 apt_proxy_server: ""
 apt_url_prefix: ""
 apt_url_repositories:
+  bookworm:
+    - {url: "deb.debian.org/debian/", dir: "{{ ansible_lsb.codename }}", set: "main contrib non-free non-free-firmware", comment: ""}
+    - {url: "deb.debian.org/debian/", dir: "{{ ansible_lsb.codename }}-updates", set: "main contrib non-free non-free-firmware", comment: "stable-updates, previously known as 'volatile' only available for stable"}
+    - {url: "security.debian.org/debian-security", dir: "{{ ansible_lsb.codename }}-security", set: "main contrib non-free non-free-firmware", comment: ""}
+    - {url: "deb.debian.org/debian/", dir: "{{ ansible_lsb.codename }}-backports", set: "main contrib non-free non-free-firmware", comment: "Backports for stable only"}
   bullseye:
     - {url: "deb.debian.org/debian/", dir: "{{ ansible_lsb.codename }}", set: "main contrib non-free", comment: ""}
     - {url: "deb.debian.org/debian/", dir: "{{ ansible_lsb.codename }}-updates", set: "main contrib non-free", comment: "stable-updates, previously known as 'volatile' only available for stable"}
