@@ -1,7 +1,7 @@
 #
 # {{ ansible_managed }}
 
-{% for apt_repo in apt_url_repositories[ansible_lsb.codename] %}
+{% for apt_repo in apt_url_repositories[ansible_distribution_release] %}
 # {{ apt_repo.comment }}
 deb {{ apt_http_proto }}://{{ apt_url_prefix }}{{ apt_repo.url }} {{ apt_repo.dir }} {{ apt_repo.set }}
 
