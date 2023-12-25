@@ -1,5 +1,6 @@
 ---
-- include: apt.yml
+- name: "Handling apt role"
+  ansible.builtin.import_tasks: apt.yml
   when: ansible_pkg_mgr == 'apt'
   tags:
     - apt
