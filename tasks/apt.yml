@@ -2,7 +2,7 @@
 ### Installation
 - name: "Be sure apt is at its latest version (APT based)"
   ansible.builtin.apt:
-    pkg: "{{ apt_apt_package }}"
+    pkg: "{{ apt_apt_packages }}"
     state: "{{ apt_apt_state }}"
   become: true
   when: ansible_pkg_mgr == 'apt'
