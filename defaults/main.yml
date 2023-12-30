@@ -8,48 +8,48 @@ apt_url_prefix: ""
 apt_url_repositories:
   bookworm:
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}",
+       dir: "bookworm",
        set: "main contrib non-free non-free-firmware",
        comment: ""}
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}-updates",
+       dir: "bookworm-updates",
        set: "main contrib non-free non-free-firmware",
        comment: "stable-updates, previously known as 'volatile' only available for stable"}
     - {url: "security.debian.org/debian-security",
-       dir: "{{ ansible_lsb.codename }}-security",
+       dir: "bookworm-security",
        set: "main contrib non-free non-free-firmware",
        comment: ""}
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}-backports",
+       dir: "bookworm-backports",
        set: "main contrib non-free non-free-firmware",
        comment: "Backports for stable only"}
   bullseye:
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}",
+       dir: "bullseye",
        set: "main contrib non-free",
        comment: ""}
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}-updates",
+       dir: "bullseye-updates",
        set: "main contrib non-free",
        comment: "stable-updates, previously known as 'volatile' only available for stable"}
     - {url: "security.debian.org/debian-security",
-       dir: "{{ ansible_lsb.codename }}-security",
+       dir: "bullseye-security",
        set: "main contrib non-free",
        comment: ""}
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}-backports",
+       dir: "bullseye-backports",
        set: "main contrib non-free",
        comment: "Backports for stable only"}
   buster:
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}",
+       dir: "buster",
        set: "main contrib non-free",
        comment: ""}
     - {url: "deb.debian.org/debian/",
-       dir: "{{ ansible_lsb.codename }}-updates",
+       dir: "buster-updates",
        set: "main contrib non-free",
        comment: "stable-updates, previously known as 'volatile' only available for stable"}
     - {url: "security.debian.org/debian-security",
-       dir: "{{ ansible_lsb.codename }}/updates",
+       dir: "buster/updates",
        set: "main contrib non-free",
        comment: ""}
