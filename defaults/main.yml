@@ -4,6 +4,7 @@ apt_apt_packages:
   - apt
 apt_http_proto: "https"
 apt_proxy_server: ""
+apt_install_backports: false
 apt_url_prefix: ""
 apt_url_repositories:
   bookworm:

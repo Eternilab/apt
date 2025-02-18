@@ -30,6 +30,17 @@
   tags:
     - conf
 
+- name: "Be sure that Debian backports are present"
+  ansible.builtin.apt_repository:
+    repo: "deb {{ apt_http_proto }}://{{ apt_url_prefix }}\
+          /ftp.fr.debian.org/debian {{ ansible_distribution_release }}\
+          -backports main contrib non-free non-free-firmware"
+    state: present
+  become: true
+  when: ansible_pkg_mgr == 'apt' and apt_install_backports
+  tags:
+    - conf
+
 - name: "Force update"
   ansible.builtin.apt:
     update_cache: true
