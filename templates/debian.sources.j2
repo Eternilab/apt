@@ -1,0 +1,11 @@
+#
+# {{ ansible_managed }}
+{% for apt_repo in apt_url_repositories[ansible_distribution_release] %}
+
+# {{ apt_repo.comment }}
+Types: deb
+URIs: {{ apt_http_proto }}://{{ apt_url_prefix }}{{ apt_repo.url }}
+Suites: {{ apt_repo.dir }}
+Components: {{ apt_repo.set }}
+Signed-By: {{ apt_repo.signedby }}
+{% endfor %}

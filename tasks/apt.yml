@@ -20,12 +20,37 @@
   tags:
     - conf
 
-- name: "Copy base repositories to APT (if needed)"
+- name: "Copy base repositories to APT"
   ansible.builtin.template:
     src: sources.list.j2
     dest: /etc/apt/sources.list
     mode: '0644'
-  when: ansible_pkg_mgr == 'apt'
+  when:
+    ansible_pkg_mgr == 'apt'
+    and ansible_distribution_release != 'trixie'
+  become: true
+  tags:
+    - conf
+
+- name: "Copy modern repositories to APT"
+  ansible.builtin.template:
+    src: debian.sources.j2
+    dest: /etc/apt/sources.list.d/debian.sources
+    mode: '0644'
+  when:
+    ansible_pkg_mgr == 'apt'
+    and ansible_distribution_release == 'trixie'
+  become: true
+  tags:
+    - conf
+
+- name: "Remove old sources format from APT"
+  ansible.builtin.file:
+    dest: /etc/apt/sources.list
+    state: absent
+  when:
+    ansible_pkg_mgr == 'apt'
+    and ansible_distribution_release == 'trixie'
   become: true
   tags:
     - conf
