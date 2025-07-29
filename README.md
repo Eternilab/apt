@@ -15,10 +15,7 @@ Ce rôle ne garanti pas la conformité en cas de modification de ces valeurs, bi
 
 ## Description
 
-Ce rôle configure le packet _apt_ pour qu'il soit conforme au guide 
-[GUIDE_LINUX] de l'ANSSI :fr: :
-
-> https://cyber.gouv.fr/publications/FIXME
+Ce rôle configure le packet _apt_ 
 
 ---
 
