@@ -1,7 +1,7 @@
 ---
 title: apt ansible role
 ---
-# Openssh-server
+# APT
 
 ## Licence
 
@@ -9,7 +9,7 @@ Ce rôle est sous licence XXX
 
 ## Avant propos
 
-Ce rôle est conforme au document et [GUIDE_LINUX] de l'ANSSI, uniquement si vous utilisez les valeurs par défauts du rôle.
+Ce rôle est conforme au document [GUIDE_LINUX] de l'ANSSI, uniquement si vous utilisez les valeurs par défauts du rôle.
 
 Ce rôle ne garanti pas la conformité en cas de modification de ces valeurs, bien que d'autres valeurs puissent être conformes.
 
@@ -22,8 +22,8 @@ Ce rôle configure le packet _apt_ pour qu'il soit conforme au guide
 
 ---
 
-## Conformité ANSSI NT_SSH
-
+## Conformité ANSSI APT
+Ce rôle n'est pas requis pour la conformité de l'ANSSI, cependant il est nécessaire pour le bon fonctionnement du système.
 Signification de la couverture :
 
 * :white_check_mark: la recommandation est couverte par ce rôle
