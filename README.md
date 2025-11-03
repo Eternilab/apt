@@ -1,102 +1,18 @@
 ---
 title: apt ansible role
 ---
-# APT / FIXME : already done by Ermis
 
 ## Licence
 
 Ce rôle est sous licence XXX
 
-## Avant propos
-
-Ce rôle est conforme au document [GUIDE_LINUX] de l'ANSSI, uniquement si vous utilisez les valeurs par défauts du rôle.
-
-Ce rôle ne garanti pas la conformité en cas de modification de ces valeurs, bien que d'autres valeurs puissent être conformes.
-
 ## Description
 
-Ce rôle configure le packet _apt_ 
+Ce rôle installe le packet _apt_
+_Apt_ est un gestionnaire de paquets en ligne de commande
 
 ---
 
 ## Conformité ANSSI APT
+
 Ce rôle n'est pas requis pour la conformité de l'ANSSI, cependant il est nécessaire pour le bon fonctionnement du système.
-Signification de la couverture :
-
-* :white_check_mark: la recommandation est couverte par ce rôle
-* :x: la recommandation n'est pas couverte par ce rôle
-* :no_entry_sign: la recommandation ne peut pas être couverte par une solution technique
-
-
-| Recommandation | Couverture | Configuration | Valeur par défaut | Commentaire |
-| ---  | ---                  | ---           | ---    | ---         |
-| R1   | :no_entry_sign:      |    		| | |
-| R2   | :x:                  |    		| | |
-| R3   | :x:                  |    		| | |
-| R4   | :x:                  |    		| | |
-| R5   | :x:                  |    		| | |
-| R6   | :x:                  |    		| | |
-| R7   | :x:                  |    		| | |
-| R8   | :x:                  |    		| | |
-| R9   | :x:                  |    		| | |
-| R10  | :x:                  |    		| | |
-| R11  | :x:                  |    		| | |
-| R12  | :x:                  |    		| | |
-| R13  | :x:                  |    		| | |
-| R14  | :x:                  |    		| | |
-| R15  | :x:                  |    		| | |
-| R16  | :x:                  |    		| | |
-| R17  | :x:                  |    		| | |
-| R18  | :x:                  |    		| | |
-| R19  | :x:                  |    		| | |
-| R20  | :x:                  |    		| | |
-| R21  | :x:                  |    		| | |
-| R22  | :x:                  |    		| | |
-| R23  | :x:                  |    		| | |
-| R24  | :x:                  |    		| | |
-| R25  | :x:                  |    		| | |
-| R26  | :x:                  |    		| | |
-| R27  | :x:                  |    		| | |
-| R28  | :x:                  |    		| | |
-| R29  | :x:                  |    		| | |
-| R30  | :x:                  |    		| | |
-| R31  | :x:                  |    		| | |
-| R32  | :x:                  |          	| | |
-| R33  | :x:                  |          | | |
-| R34  | :x:                  |          | | |
-| R35  | :x:                  |          | | |
-| R36  | :x:                  |          | | |
-| R37  | :x:                  |          | | |
-| R38  | :x:                  |          | | |
-| R39  | :x:                  |          | | |
-| R40  | :no_entry_sign:      |          | | |
-| R41  | :no_entry_sign:      |          | | |
-| R42  | :no_entry_sign:      |          | | |
-| R43  | :no_entry_sign:      |          | | |
-| R44  | :x:                  |          | | |
-| R45  | :x:                  |          | | |
-| R46  | :x:                  |          | | |
-| R47  | :x:                  |          | | |
-| R48  | :x:                  |          | | |
-| R49  | :x:                  |          | | |
-| R50  | :x:                  |          | | |
-| R51  | :x:                  |          | | |
-| R52  | :x:                  |          | | |
-| R53  | :x:                  |          | | |
-| R54  | :x:                  |          | | |
-| R55  | :x:                  |          | | |
-| R56  | :no_entry_sign:      |          | | |
-| R57  | :no_entry_sign:      |          | | |
-| R58  | :no_entry_sign:      |          | | |
-| R59  | :x:                  |          | | |
-| R60  | :no_entry_sign:      |          | | |
-| R61  | :white_check_mark:   |          | | apt ce met à jour automatiquement |
-| R62  | :x:                  |          | | |
-| R63  | :x:                  |          | | |
-| R64  | :x:                  |          | | |
-| R65  | :x:                  |          | | |
-| R66  | :x:                  |          | | |
-| R67  | :x:                  |          | | |
-| R68  | :x:                  |          | | |
-| R69  | :x:                  |          | | |
-| R70  | :x:                  |          | | |
