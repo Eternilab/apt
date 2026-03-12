@@ -1,7 +1,4 @@
 ---
-apt_apt_state: latest
-apt_apt_packages:
-  - apt
 apt_http_proto: "https"
 apt_proxy_server: ""
 apt_install_backports: false
