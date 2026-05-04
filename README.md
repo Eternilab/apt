@@ -4,7 +4,7 @@ title: apt ansible role
 
 ## Licence
 
-Ce rôle est sous licence XXX
+Ce rôle est sous licence MIT
 
 ## Description
 
